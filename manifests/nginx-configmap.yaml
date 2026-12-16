@@ -7,7 +7,7 @@ data:
     <head><meta charset="utf-8"><title>Kubernetes homework</title></head>
 
     <body>
-      <h1>Kubernetes homework</h1>
+      <h1>Kubernetes homework after update (8.1)</h1>
       <p>Two-tier app: Nginx frontend and Python backend.</p>
       <button onclick="call('/api/message')">Get message</button>
       <button onclick="call('/api/info')">Get backend info</button>
