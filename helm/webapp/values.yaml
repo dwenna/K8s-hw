@@ -33,6 +33,6 @@ loadGenerator:
     requests: { cpu: 50m, memory: 64Mi }
     limits:   { cpu: 200m, memory: 128Mi }
   config:
-    requestInterval: 15
+    requestInterval: 10
     computeDuration: 1
     concurrentRequests: 1

@@ -1,19 +1,27 @@
-## 1. Application overview: Brief description of the application and its components.
+# Kubernetes házi feladat
 
-## 2. Architecture: Diagram showing the application components and their communication.
+A részletes dokumentáció képernyőképekkel a `Dokumentacio` fájlban található.
 
-## 3. Docker image creation: Instructions for building the Python image.
+## Alkalmazás áttekintése
 
-## 4. Kubernetes deployment: Instructions for deploying the application using the Kubernetes manifests.
+| Komponens | Szerep |
+|---|---|
+| **Nginx frontend** | Statikus HTML oldal, a `/api/*` és `/health` kéréseket a backendnek proxyzza. NodePort-on érhető el |
+| **Python (Flask) backend** | JSON API és CPU-igényes számítás, `APP_MODE=server`, 2–5 replika |
+| **Terhelésgenerátor** | Ugyanaz az image `APP_MODE=load-generator` módban |
 
-## 5. Load generation: Explanation of the load-generator configuration and its parameters.
+Backend végpontok:
 
-## 6. Resource management: Explanation of CPU and memory requests and limits.
+| Útvonal | Válasz |
+|---|---|
+| `/api/message` | JSON üzenet |
+| `/api/info` | JSON: pod hostneve és verzió |
+| `/health` | `ok` (probe-okhoz) |
+| `/api/compute?seconds=N` | CPU-terhelés N másodpercig, legfeljebb 15 s |
 
-## 7. HPA: Explanation of the HPA configuration and demonstration of scaling.
+Az `APP_MODE` környezeti változó (`server` | `load-generator`) választja ki, hogy az image melyik szerepben indul.
 
-## 8. Fault tolerance: Results of deleting and recreating Pods.
+## Architektúra
 
-## 9. Helm: Instructions for installing, upgrading, and uninstalling the application.
-
-## 10. Test results: Screenshots and terminal outputs demonstrating that the requirements have been fulfilled.
+Böngésző/curl → **Service nginx-frontend** (NodePort **30789** → 80) → **Nginx pod** → **Service python-backend** (ClusterIP **8080** → 5000) → **Python podok** (2–5)
+A terhelésgenerátor a `python-backend:8080` Service-en át éri el a backendet. A HPA a backend Deploymentet skálázza.
